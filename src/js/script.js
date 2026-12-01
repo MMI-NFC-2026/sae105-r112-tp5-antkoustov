@@ -1,6 +1,14 @@
 // *** LIGHTBOX ***
-lightBox = document.querySelector("#lightbox");
+const lightbox = document.querySelector("#lightbox");
 
-lightBox.showModal();
+const lightboxImg = document.querySelector("#lightbox img");
 
-lightBox.close();
+lightbox?.addEventListener("click", () => lightbox.close());
+
+document.body.addEventListener("click", (evt) => {
+  if (!evt.target.matches("[data-full-img]")) return;
+  
+  lightboxImg.src = evt.target.dataset.fullImg;
+
+  lightbox.showModal();
+});
